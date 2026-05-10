@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CGSR Travel and Tours</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+
+
+  <style>
+    :root {
+      --cgsr-red:    #CC1B1B;
+      --cgsr-red-dk: #a81515;
+      --cgsr-black:  #111111;
+      --cgsr-gray:   #555555;
+      --nav-h:       74px;
+    }
+
+    * { box-sizing: border-box; }
+    body { font-family: 'Open Sans', sans-serif; overflow-x: hidden; }
+
+    /* ─── NAVBAR ─── */
+    .navbar { height: var(--nav-h); background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.10); padding: 0 12px; }
+    .navbar-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .brand-text-wrap { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-cgsr { font-family: 'Montserrat', sans-serif; font-size: 26px; font-weight: 900; color: var(--cgsr-red); letter-spacing: 2px; line-height: 1; }
+    .brand-sub { font-family: 'Open Sans', sans-serif; font-size: 7px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #666; }
+    .navbar-nav .nav-link { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: var(--cgsr-black) !important; padding: 6px 4px !important; transition: color .2s; }
+    .navbar-nav .nav-link:hover { color: var(--cgsr-red) !important; }
+    .btn-book-now { background: var(--cgsr-red); color: #fff !important; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; padding: 13px 28px; border-radius: 0; border: none; white-space: nowrap; letter-spacing: 0.3px; transition: background .2s; cursor: pointer; }
+    .btn-book-now:hover { background: var(--cgsr-red-dk); }
+
+    /* ─── HERO ─── */
+    .hero-section { position: relative; height: 100vh; min-height: 580px; display: flex; align-items: center; padding-top: var(--nav-h); overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: linear-gradient(to right, rgba(0,0,0,0.74) 40%, rgba(0,0,0,0.15) 100%), url('https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=1800&q=85') center / cover no-repeat; transform: scale(1.03); animation: slowZoom 12s ease-out forwards; }
+    @keyframes slowZoom { from { transform: scale(1.03); } to { transform: scale(1.00); } }
+    .hero-inner { position: relative; z-index: 2; padding-top: 24px; }
+    .badge-pill { display: inline-block; border: 1.5px solid rgba(255,255,255,0.72); border-radius: 50px; color: #fff; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; padding: 6px 20px; letter-spacing: 0.3px; margin-bottom: 18px; }
+    .hero-title { font-family: 'Montserrat', sans-serif; font-size: clamp(34px, 5.2vw, 70px); font-weight: 800; color: #fff; line-height: 1.07; letter-spacing: -0.5px; margin-bottom: 16px; }
+    .hero-subtitle { font-size: 15px; font-weight: 700; color: rgba(255,255,255,0.92); line-height: 1.65; margin-bottom: 32px; }
+    .btn-itinerary { display: inline-flex; align-items: center; gap: 10px; background: var(--cgsr-red); color: #fff; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; padding: 15px 32px; border: none; border-radius: 0; letter-spacing: 0.3px; box-shadow: 0 4px 22px rgba(204,27,27,0.45); transition: background .2s, transform .15s; cursor: pointer; }
+    .btn-itinerary:hover { background: var(--cgsr-red-dk); color: #fff; transform: translateY(-2px); }
+
+    /* ─── STATS ─── */
+    .stats-outer { position: relative; z-index: 10; margin-top: -70px; }
+    .stats-card { background: #fff; border-radius: 6px; box-shadow: 0 12px 48px rgba(0,0,0,0.16); padding: 38px 24px 34px; }
+    .stat-col { text-align: center; position: relative; }
+    .stat-col:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%); height: 54px; width: 1px; background: rgba(0,0,0,0.10); }
+    .stat-number { font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 800; color: var(--cgsr-black); letter-spacing: -1px; line-height: 1; margin-bottom: 7px; }
+    .stat-label { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; color: var(--cgsr-gray); letter-spacing: 0.3px; text-transform: uppercase; margin-bottom: 10px; }
+    .stat-line { width: 30px; height: 3px; background: var(--cgsr-red); margin: 0 auto; border-radius: 2px; }
+
+    /* ─── WHY CHOOSE US ─── */
+    .why-section { background: #fff; padding: 80px 0 90px; margin-top: 70px; }
+    .why-eyebrow { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--cgsr-black); margin-bottom: 10px; }
+    .why-title { font-family: 'Montserrat', sans-serif; font-size: clamp(28px, 3.6vw, 46px); font-weight: 800; color: var(--cgsr-black); line-height: 1.1; margin-bottom: 0; }
+    .why-underline { width: 70px; height: 4px; background: var(--cgsr-red); margin: 18px auto 60px; border-radius: 2px; }
+    .promise-card { background: var(--cgsr-red); border-radius: 4px; padding: 40px 28px 36px; text-align: center; height: 100%; transition: transform .25s, box-shadow .25s; }
+    .promise-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(204,27,27,0.35); }
+    .promise-icon-wrap { width: 100px; height: 100px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; }
+    .promise-icon-wrap svg { width: 48px; height: 48px; }
+    .promise-title { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 14px; }
+    .promise-desc { font-family: 'Montserrat', sans-serif; font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,0.92); line-height: 1.65; margin: 0; }
+
+    /* ─── RED SECTION ─── */
+    .red-section { background: var(--cgsr-red); padding: 80px 0 70px; }
+    .section-eyebrow { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.9); margin-bottom: 8px; }
+    .section-title-white { font-family: 'Montserrat', sans-serif; font-size: clamp(30px, 4vw, 52px); font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 8px; }
+    .section-subtitle-white { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.85); margin-bottom: 0; }
+    .section-underline-white { width: 70px; height: 3px; background: #fff; margin: 16px auto 52px; border-radius: 2px; }
+
+    /* ─── PACKAGES ─── */
+    .pkg-card { background: #fff; border-radius: 4px; overflow: hidden; height: 100%; box-shadow: 0 8px 30px rgba(0,0,0,0.25); transition: transform .25s, box-shadow .25s; }
+    .pkg-card:hover { transform: translateY(-6px); box-shadow: 0 16px 44px rgba(0,0,0,0.35); }
+    .pkg-img-wrap { position: relative; width: 100%; padding-bottom: 72%; overflow: hidden; background: #1a1a2e; }
+    .pkg-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .pkg-card:hover .pkg-img-wrap img { transform: scale(1.05); }
+    .pkg-price-badge { position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,0.65); color: #fff; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 3px; backdrop-filter: blur(4px); }
+    .pkg-body { padding: 20px 20px 22px; text-align: center; }
+    .pkg-name { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 800; color: var(--cgsr-black); margin-bottom: 4px; }
+    .pkg-duration { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; color: var(--cgsr-gray); letter-spacing: 0.3px; margin-bottom: 16px; }
+    .btn-pkg-book { display: inline-block; background: var(--cgsr-red); color: #fff; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; padding: 10px 28px; border-radius: 0; border: none; letter-spacing: 0.3px; transition: background .2s; cursor: pointer; }
+    .btn-pkg-book:hover { background: var(--cgsr-red-dk); color: #fff; }
+    .pkg-underline { width: 50px; height: 3px; background: rgba(255,255,255,0.6); margin: 20px auto 0; border-radius: 2px; }
+
+    /* ─── HOW IT WORKS ─── */
+    .how-section { background: var(--cgsr-red); padding: 70px 0 90px; border-top: 1px solid rgba(255,255,255,0.15); }
+    .how-eyebrow { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: rgba(255,255,255,0.85); margin-bottom: 8px; }
+    .how-title { font-family: 'Montserrat', sans-serif; font-size: clamp(32px, 4.5vw, 56px); font-weight: 800; color: #fff; margin-bottom: 0; }
+    .how-underline { width: 70px; height: 3px; background: #fff; margin: 16px auto 64px; border-radius: 2px; }
+    .steps-row { position: relative; }
+    .steps-row::before { content: ''; position: absolute; top: 50px; left: calc(16.666% + 50px); right: calc(16.666% + 50px); height: 2px; background: rgba(255,255,255,0.45); }
+    .step-col { text-align: center; position: relative; z-index: 2; }
+    .step-circle { width: 100px; height: 100px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 28px; box-shadow: 0 6px 24px rgba(0,0,0,0.18); }
+    .step-number { font-family: 'Montserrat', sans-serif; font-size: 40px; font-weight: 900; color: var(--cgsr-red); line-height: 1; }
+    .step-title { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .step-desc { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.88); line-height: 1.65; max-width: 220px; margin: 0 auto; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testi-section { background: #f4f4f4; padding: 80px 0 70px; }
+    .testi-eyebrow { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--cgsr-red); margin-bottom: 10px; }
+    .testi-title { font-family: 'Montserrat', sans-serif; font-size: clamp(28px, 3.8vw, 48px); font-weight: 800; color: var(--cgsr-black); line-height: 1.1; margin-bottom: 0; }
+    .testi-underline { width: 70px; height: 4px; background: var(--cgsr-red); margin: 16px auto 52px; border-radius: 2px; }
+
+    /* ─── REVIEW CARDS ─── */
+    .review-card {
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.18);
+      transition: transform .3s, box-shadow .3s;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+    }
+    .review-card:hover { transform: translateY(-8px); box-shadow: 0 22px 56px rgba(0,0,0,0.26); }
+
+    /* Image top half */
+    .review-img-block {
+      position: relative;
+      width: 100%;
+      padding-bottom: 62%;
+      overflow: hidden;
+      background: #ccc;
+      flex-shrink: 0;
+    }
+    .review-img-block img {
+      position: absolute;
+      inset: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .review-card:hover .review-img-block img { transform: scale(1.06); }
+
+    /* Destination badge bottom-left on image */
+    .review-dest-badge {
+      position: absolute;
+      bottom: 12px; left: 14px;
+      background: var(--cgsr-red);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px; font-weight: 800;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 2px;
+      z-index: 2;
+    }
+
+    /* Stars top-right on image */
+    .review-stars-img {
+      position: absolute;
+      top: 12px; right: 12px;
+      display: flex; gap: 2px;
+      z-index: 2;
+      background: rgba(0,0,0,0.35);
+      border-radius: 3px;
+      padding: 3px 7px;
+    }
+    .review-stars-img .star { color: #FFD700; font-size: 13px; }
+
+    /* White content area */
+    .review-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .reviewer-row {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .reviewer-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      flex-shrink: 0; border: 2px solid #eee;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; color: #fff;
+    }
+    .reviewer-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px; font-weight: 800; color: var(--cgsr-black);
+      line-height: 1.2;
+    }
+    .reviewer-loc {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px; font-weight: 600;
+      color: var(--cgsr-gray);
+    }
+    .review-text {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 12.5px; color: #555;
+      line-height: 1.65; margin-bottom: 16px;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .btn-review-book {
+      display: block; width: 100%;
+      background: var(--cgsr-red); color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px; font-weight: 800;
+      padding: 11px 0; text-align: center;
+      border: none; border-radius: 3px;
+      letter-spacing: 0.5px;
+      transition: background .2s;
+      cursor: pointer;
+    }
+    .btn-review-book:hover { background: var(--cgsr-red-dk); }
+
+    /* ─── CTA BAND ─── */
+    .cta-band { background: var(--cgsr-red); padding: 52px 0; }
+    .btn-cta-white { display: inline-block; background: #fff; color: var(--cgsr-red); font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 800; padding: 18px 52px; border-radius: 0; border: 2px solid #fff; letter-spacing: 0.3px; transition: background .2s, color .2s, transform .15s; cursor: pointer; }
+    .btn-cta-white:hover { background: transparent; color: #fff; transform: translateY(-2px); }
+
+    /* ─── FOOTER ─── */
+    .site-footer { background: #0d0d0d; padding: 64px 0 0; color: rgba(255,255,255,0.65); }
+    .footer-brand-cgsr { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 900; color: var(--cgsr-red); letter-spacing: 2px; line-height: 1; }
+    .footer-brand-sub { font-family: 'Open Sans', sans-serif; font-size: 8px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-top: 2px; }
+    .footer-tagline { font-family: 'Open Sans', sans-serif; font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; margin-top: 16px; max-width: 260px; }
+    .footer-heading { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #fff; margin-bottom: 20px; position: relative; padding-bottom: 12px; }
+    .footer-heading::after { content: ''; position: absolute; bottom: 0; left: 0; width: 28px; height: 2px; background: var(--cgsr-red); border-radius: 2px; }
+    .footer-links { list-style: none; padding: 0; margin: 0; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { font-family: 'Open Sans', sans-serif; font-size: 13px; color: rgba(255,255,255,0.55); text-decoration: none; transition: color .2s; display: flex; align-items: center; gap: 6px; }
+    .footer-links a::before { content: '›'; color: var(--cgsr-red); font-size: 16px; line-height: 1; }
+    .footer-links a:hover { color: #fff; }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+    .footer-contact-icon { width: 32px; height: 32px; background: var(--cgsr-red); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .footer-contact-icon svg { width: 16px; height: 16px; }
+    .footer-contact-text { font-family: 'Open Sans', sans-serif; font-size: 12.5px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+    .footer-contact-text strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.85); margin-bottom: 1px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .social-btn { width: 36px; height: 36px; border-radius: 4px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background .2s; }
+    .social-btn:hover { background: var(--cgsr-red); }
+    .social-btn svg { width: 16px; height: 16px; fill: #fff; }
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 40px 0 0; }
+    .footer-bottom { padding: 18px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .footer-copy { font-family: 'Open Sans', sans-serif; font-size: 12px; color: rgba(255,255,255,0.35); }
+    .footer-copy span { color: var(--cgsr-red); }
+
+
+    /* ─── BOOKING MODAL ─── */
+    .booking-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.78);
+      z-index: 99999;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+      opacity: 0; pointer-events: none;
+      transition: opacity .22s ease;
+      backdrop-filter: blur(5px);
+    }
+    .booking-overlay.active { opacity: 1; pointer-events: all; }
+    .booking-modal {
+      position: relative;
+      width: 100%; max-width: 860px;
+      height: 88vh; max-height: 740px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.55);
+      transform: translateY(20px) scale(0.97);
+      transition: transform .25s ease;
+    }
+    .booking-overlay.active .booking-modal { transform: translateY(0) scale(1); }
+    .booking-modal-close {
+      position: absolute; top: 10px; right: 10px; z-index: 10;
+      width: 32px; height: 32px;
+      background: rgba(0,0,0,0.15); border: none; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background .2s;
+    }
+    .booking-modal-close:hover { background: #CC1B1B; }
+    .booking-modal-close:hover svg path { stroke: #fff; }
+    .booking-modal-close svg { width: 14px; height: 14px; }
+    .booking-modal iframe {
+      width: 100%; height: 100%; border: none; display: block;
+    }
+    .booking-loader {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px;
+      background: #fff; transition: opacity .4s;
+      pointer-events: none;
+    }
+    .booking-loader.hidden { opacity: 0; }
+    .loader-ring {
+      width: 38px; height: 38px;
+      border: 3px solid #f0f0f0;
+      border-top-color: #CC1B1B;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-txt { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: #888; }
+    @media (max-width: 575px) {
+      .booking-modal { height: 96vh; max-height: 100%; border-radius: 6px; }
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 767px) {
+      .stat-col::after { display: none !important; }
+      .stats-card { padding: 26px 16px; }
+      .stat-number { font-size: 28px; }
+      .stats-outer { margin-top: -40px; }
+      .why-section { padding: 60px 0 70px; }
+      .promise-card { margin-bottom: 24px; }
+      .red-section { padding: 60px 0 50px; }
+      .how-section { padding: 60px 0 70px; }
+      .steps-row::before { display: none; }
+      .step-col { margin-bottom: 40px; }
+      .testi-section { padding: 60px 0 50px; }
+      .footer-bottom { justify-content: center; text-align: center; }
+    }
+    @media (max-width: 575px) { .hero-title { font-size: 34px; } }
+  </style>
+</head>
+<body>
+
+  <!-- BOOKING MODAL -->
+  <div class="booking-overlay" id="bookingOverlay">
+    <div class="booking-modal">
+      <button class="booking-modal-close" id="bookingClose">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M18 6L6 18M6 6l12 12" stroke="#333" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="booking-loader" id="bookingLoader">
+        <div class="loader-ring"></div>
+        <div class="loader-txt">Loading form…</div>
+      </div>
+      <iframe id="bookingIframe" src="https://tally.so/embed/GxYWrj?alignLeft=0&hideTitle=0&transparentBackground=0" title="Book Your Trip"></iframe>
+    </div>
+  </div>
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container-xxl">
+      <a class="navbar-brand" href="#">
+        <svg width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="27" cy="27" r="25.5" stroke="#CC1B1B" stroke-width="1.8"/>
+          <circle cx="27" cy="27" r="22" fill="#fff7f7" opacity="0.3"/>
+          <circle cx="27" cy="20" r="3.2" fill="#CC1B1B"/>
+          <path d="M24 23.5 Q25 30 24.5 35" stroke="#CC1B1B" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M30 23.5 Q29 30 29.5 35" stroke="#CC1B1B" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M24 23.5 Q27 26 30 23.5" stroke="#CC1B1B" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <rect x="21" y="31" width="12" height="8" rx="1" stroke="#CC1B1B" stroke-width="1.5" fill="none"/>
+          <line x1="24" y1="31" x2="24" y2="29" stroke="#CC1B1B" stroke-width="1.3"/>
+          <line x1="30" y1="31" x2="30" y2="29" stroke="#CC1B1B" stroke-width="1.3"/>
+          <line x1="24" y1="29" x2="30" y2="29" stroke="#CC1B1B" stroke-width="1.3"/>
+          <line x1="43" y1="42" x2="40" y2="22" stroke="#CC1B1B" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M40 22 Q35 17 30 20" stroke="#CC1B1B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          <path d="M40 22 Q44 16 48 19" stroke="#CC1B1B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          <path d="M40 22 Q40 15 42 12" stroke="#CC1B1B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          <path d="M8 44 Q12 42 16 44 Q20 46 24 44 Q28 42 32 44 Q36 46 40 44 Q44 42 47 44" stroke="#CC1B1B" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text-wrap ms-1">
+          <span class="brand-cgsr">CGSR</span>
+          <span class="brand-sub">Travel and Tours</span>
+          <span class="brand-sub" style="font-size:6px; color:#999; letter-spacing:1px;">Cabanatuan City, Philippines</span>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button"
+        data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-4 gap-1 pb-3 pb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Packages</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Promos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+            <button class="btn-book-now open-booking">Book Now!</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero-section">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="row">
+        <div class="col-xl-6 col-lg-7 col-md-9 col-12 hero-inner">
+          <div class="badge-pill">Philippines' #1 Local Tour Agency</div>
+          <h1 class="hero-title">Discover Paradise,<br>One Island At A Time</h1>
+          <p class="hero-subtitle">Custom Tour Packages For Families, Groups, And Solo<br class="d-none d-sm-block"> Travelers. Domestic &amp; International.</p>
+          <button class="btn-itinerary open-booking">Get My Free Itinerary &nbsp;→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ STATS ══════════════ -->
+  <section class="stats-outer">
+    <div class="container">
+      <div class="stats-card">
+        <div class="row g-0">
+          <div class="col-6 col-md-3 stat-col mb-3 mb-md-0">
+            <div class="stat-number">48+</div>
+            <div class="stat-label">Tour Packages</div>
+            <div class="stat-line"></div>
+          </div>
+          <div class="col-6 col-md-3 stat-col mb-3 mb-md-0">
+            <div class="stat-number">30+</div>
+            <div class="stat-label">Destinations</div>
+            <div class="stat-line"></div>
+          </div>
+          <div class="col-6 col-md-3 stat-col">
+            <div class="stat-number">5,000+</div>
+            <div class="stat-label">Happy Travelers</div>
+            <div class="stat-line"></div>
+          </div>
+          <div class="col-6 col-md-3 stat-col">
+            <div class="stat-number">4.9</div>
+            <div class="stat-label">Average Rating</div>
+            <div class="stat-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ WHY CHOOSE US ══════════════ -->
+  <section class="why-section">
+    <div class="container">
+      <div class="text-center">
+        <p class="why-eyebrow">Our Promise</p>
+        <h2 class="why-title">Why Choose CGSR Travel?</h2>
+        <div class="why-underline"></div>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="promise-card">
+            <div class="promise-icon-wrap">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M24 8L40 16V32L24 40L8 32V16L24 8Z" stroke="#CC1B1B" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 16V32" stroke="#CC1B1B" stroke-width="2.5" stroke-linecap="round"/><path d="M19 20C19 20 19 17 24 17C29 17 29 20.5 24 22C19 23.5 19 27 24 27C29 27 29 24 29 24" stroke="#CC1B1B" stroke-width="2.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="promise-title">Affordable Rates</h3>
+            <p class="promise-desc">Best Prices Guaranteed With No Hidden Fees. We Make Dream Trips Possible For Every Budget.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="promise-card">
+            <div class="promise-icon-wrap">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M18 8L6 14V40L18 34L30 40L42 34V8L30 14L18 8Z" stroke="#CC1B1B" stroke-width="2.5" stroke-linejoin="round"/><line x1="18" y1="8" x2="18" y2="34" stroke="#CC1B1B" stroke-width="2.5" stroke-linecap="round"/><line x1="30" y1="14" x2="30" y2="40" stroke="#CC1B1B" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="#CC1B1B"/></svg>
+            </div>
+            <h3 class="promise-title">Expert Local Guides</h3>
+            <p class="promise-desc">Born And Raised In The Philippines — We Know Every Hidden Gem, Shortcut, And Secret Spot.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="promise-card">
+            <div class="promise-icon-wrap">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M24 10C16.268 10 10 16.268 10 24V32" stroke="#CC1B1B" stroke-width="2.5" stroke-linecap="round"/><path d="M38 32V24C38 20.686 36.8 17.646 34.828 15.314" stroke="#CC1B1B" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="28" width="6" height="10" rx="3" fill="#CC1B1B"/><rect x="35" y="28" width="6" height="10" rx="3" fill="#CC1B1B"/><path d="M38 38H34C32.895 38 32 37.105 32 36V34C32 32.895 32.895 32 34 32H38" stroke="#CC1B1B" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="promise-title">24/7 Support</h3>
+            <p class="promise-desc">We're With You From Booking To Homecoming. Any Issue, Any Time — We've Got Your Back.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ FEATURED PACKAGES ══════════════ -->
+  <section class="red-section">
+    <div class="container">
+      <div class="text-center">
+        <p class="section-eyebrow">Best Sellers</p>
+        <h2 class="section-title-white">Featured Packages</h2>
+        <p class="section-subtitle-white">Handpicked Trips Loved By Filipino Travelers</p>
+        <div class="section-underline-white"></div>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="pkg-card">
+            <div class="pkg-img-wrap">
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Avatar Furong Tour" />
+              <span class="pkg-price-badge">₱45,999</span>
+            </div>
+            <div class="pkg-body">
+              <div class="pkg-name">Avatar Furong Tour</div>
+              <div class="pkg-duration">6 Days / 5 Nights &nbsp;·&nbsp; China</div>
+              <button class="btn-pkg-book open-booking">Book Now!</button>
+            </div>
+          </div>
+          <div class="pkg-underline"></div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="pkg-card">
+            <div class="pkg-img-wrap">
+              <img src="https://images.unsplash.com/photo-1583416750470-965b2707b355?w=600&q=80" alt="Bangkok Pattaya Tour" />
+              <span class="pkg-price-badge">₱29,999</span>
+            </div>
+            <div class="pkg-body">
+              <div class="pkg-name">Bangkok Pattaya Tour</div>
+              <div class="pkg-duration">4 Days / 3 Nights &nbsp;·&nbsp; Thailand</div>
+              <button class="btn-pkg-book open-booking">Book Now!</button>
+            </div>
+          </div>
+          <div class="pkg-underline"></div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="pkg-card">
+            <div class="pkg-img-wrap">
+              <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=600&q=80" alt="Beijing China Tour" />
+              <span class="pkg-price-badge">₱25,999</span>
+            </div>
+            <div class="pkg-body">
+              <div class="pkg-name">Beijing China Tour</div>
+              <div class="pkg-duration">5 Days / 4 Nights &nbsp;·&nbsp; China</div>
+              <button class="btn-pkg-book open-booking">Book Now!</button>
+            </div>
+          </div>
+          <div class="pkg-underline"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ HOW IT WORKS ══════════════ -->
+  <section class="how-section">
+    <div class="container">
+      <div class="text-center">
+        <p class="how-eyebrow">Simple Process</p>
+        <h2 class="how-title">How It Works</h2>
+        <div class="how-underline"></div>
+      </div>
+      <div class="row justify-content-center steps-row g-0">
+        <div class="col-12 col-md-4 step-col">
+          <div class="step-circle"><span class="step-number">1</span></div>
+          <h4 class="step-title">Fill The Form</h4>
+          <p class="step-desc">Tell us where you want to go, your budget, and travel dates.</p>
+        </div>
+        <div class="col-12 col-md-4 step-col">
+          <div class="step-circle"><span class="step-number">2</span></div>
+          <h4 class="step-title">Get Your Itinerary</h4>
+          <p class="step-desc">Our travel experts craft a personalized itinerary and send it to your email.</p>
+        </div>
+        <div class="col-12 col-md-4 step-col">
+          <div class="step-circle"><span class="step-number">3</span></div>
+          <h4 class="step-title">Travel &amp; Enjoy</h4>
+          <p class="step-desc">We handle bookings, logistics, and guides. You just show up and enjoy every moment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ TESTIMONIALS ══════════════ -->
+  <section class="testi-section">
+    <div class="container">
+      <div class="text-center">
+        <p class="testi-eyebrow">Happy Travelers</p>
+        <h2 class="testi-title">What Our Travelers Say</h2>
+        <div class="testi-underline"></div>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+
+        <!-- Review 1 — Hong Kong -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="review-card">
+            <div class="review-img-block">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=85" alt="Hong Kong skyline" />
+              <div class="review-dest-badge">Hong Kong</div>
+              <div class="review-stars-img">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              </div>
+            </div>
+            <div class="review-body">
+              <div class="reviewer-row">
+                <div class="reviewer-avatar" style="background: linear-gradient(135deg,#e74c3c,#c0392b);">R</div>
+                <div>
+                  <div class="reviewer-name">Rhiena Casiano ✔</div>
+                  <div class="reviewer-loc">Group Tour · Hong Kong</div>
+                </div>
+              </div>
+              <p class="review-text">"Our trip to Hongkong was a blast. We had an amazing time, lots of fun and laughs. Thank you Ms Cyril for setting up our airport transfer and accommodation. Till our next travel! 😊"</p>
+              <button class="btn-review-book open-booking">Book Now!</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 — Bangkok -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="review-card">
+            <div class="review-img-block">
+              <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=700&q=85" alt="Bangkok temple" />
+              <div class="review-dest-badge">Bangkok</div>
+              <div class="review-stars-img">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              </div>
+            </div>
+            <div class="review-body">
+              <div class="reviewer-row">
+                <div class="reviewer-avatar" style="background: linear-gradient(135deg,#3498db,#2980b9);">L</div>
+                <div>
+                  <div class="reviewer-name">Lakwatsa Tayo ✔</div>
+                  <div class="reviewer-loc">Solo Trip · Thailand & Cambodia</div>
+                </div>
+              </div>
+              <p class="review-text">"Thank you CGSR Travel for the Bangkok tours and transfers. I thoroughly enjoyed my stay at the Tara Angkor Hotel. Ms Cyril was very accommodating and answered queries promptly."</p>
+              <button class="btn-review-book open-booking">Book Now!</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 — Beijing -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="review-card">
+            <div class="review-img-block">
+              <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=700&q=85" alt="Beijing Great Wall" />
+              <div class="review-dest-badge">Beijing</div>
+              <div class="review-stars-img">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              </div>
+            </div>
+            <div class="review-body">
+              <div class="reviewer-row">
+                <div class="reviewer-avatar" style="background: linear-gradient(135deg,#27ae60,#2ecc71);">T</div>
+                <div>
+                  <div class="reviewer-name">Timothy John Nebalasa ✔</div>
+                  <div class="reviewer-loc">Family Tour · Thailand</div>
+                </div>
+              </div>
+              <p class="review-text">"Accommodating! Fantastic! Easy! Everything was well prepared — all we had to do was enjoy the trip. We look forward to future plans with CGSR Travel!"</p>
+              <button class="btn-review-book open-booking">Book Now!</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ CTA BAND ══════════════ -->
+  <div class="cta-band text-center">
+    <button class="btn-cta-white open-booking">Get My Free Itinerary</button>
+  </div>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-5">
+
+        <div class="col-12 col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <svg width="44" height="44" viewBox="0 0 54 54" fill="none">
+              <circle cx="27" cy="27" r="25.5" stroke="#CC1B1B" stroke-width="1.8"/>
+              <circle cx="27" cy="20" r="3.2" fill="#CC1B1B"/>
+              <path d="M24 23.5 Q25 30 24.5 35" stroke="#CC1B1B" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M30 23.5 Q29 30 29.5 35" stroke="#CC1B1B" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M24 23.5 Q27 26 30 23.5" stroke="#CC1B1B" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <rect x="21" y="31" width="12" height="8" rx="1" stroke="#CC1B1B" stroke-width="1.5" fill="none"/>
+              <line x1="24" y1="31" x2="24" y2="29" stroke="#CC1B1B" stroke-width="1.3"/>
+              <line x1="30" y1="31" x2="30" y2="29" stroke="#CC1B1B" stroke-width="1.3"/>
+              <line x1="24" y1="29" x2="30" y2="29" stroke="#CC1B1B" stroke-width="1.3"/>
+            </svg>
+            <div>
+              <div class="footer-brand-cgsr">CGSR</div>
+              <div class="footer-brand-sub">Travel and Tours</div>
+            </div>
+          </div>
+          <p class="footer-tagline">Making unforgettable journeys across the Philippines and Asia. Your dream trip is just one form away.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="#0d0d0d"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="TikTok">
+              <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.83a8.18 8.18 0 0 0 4.78 1.52V6.89a4.85 4.85 0 0 1-1.01-.2z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="YouTube">
+              <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#0d0d0d"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <p class="footer-heading">Quick Links</p>
+          <ul class="footer-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Packages</a></li>
+            <li><a href="#">Destinations</a></li>
+            <li><a href="#">Promos</a></li>
+            <li><a href="#">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <p class="footer-heading">Destinations</p>
+          <ul class="footer-links">
+            <li><a href="#">Thailand</a></li>
+            <li><a href="#">China</a></li>
+            <li><a href="#">Hong Kong</a></li>
+            <li><a href="#">Cambodia</a></li>
+            <li><a href="#">Philippines</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4 col-lg-4">
+          <p class="footer-heading">Contact Us</p>
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#fff"/></svg>
+            </div>
+            <div class="footer-contact-text">
+              <strong>Address</strong>
+              Cabanatuan City, Nueva Ecija<br>Philippines
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#fff"/></svg>
+            </div>
+            <div class="footer-contact-text">
+              <strong>Phone / Viber / WhatsApp</strong>
+              +63 XXX XXX XXXX
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <div class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#fff"/></svg>
+            </div>
+            <div class="footer-contact-text">
+              <strong>Email</strong>
+              info@cgsrtravel.com
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="footer-divider">
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 <span>CGSR Travel and Tours</span>. All Rights Reserved.</p>
+        <p class="footer-copy">Cabanatuan City, Nueva Ecija, Philippines</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const overlay   = document.getElementById('bookingOverlay');
+    const loader    = document.getElementById('bookingLoader');
+    const iframe    = document.getElementById('bookingIframe');
+    const closeBtn  = document.getElementById('bookingClose');
+
+    // Mark iframe as loaded
+    iframe.addEventListener('load', () => loader.classList.add('hidden'));
+
+    function openModal() {
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.open-booking').forEach(el => {
+      el.addEventListener('click', openModal);
+    });
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
